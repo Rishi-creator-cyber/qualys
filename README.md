@@ -3,6 +3,16 @@
 This repository contains a Python script used to bulk-update Business Metadata for Qualys assets using the Qualys CSAM API (Asset Management).
 The script reads asset IDs from a CSV file, builds metadata payloads, sends them to the API in batches, and logs the results.
 
+**Disclaimer**
+This script is provided as-is and should be used at your own risk.
+Before running it:
+Ensure that your Bearer Token has the correct API permissions for
+CSAM → Update Business Metadata in Qualys.
+Validate the metadata values before pushing them to production assets.
+Test the script in a non-production environment whenever possible.
+
+The author is not responsible for any unintended changes made to your asset metadata.
+
 **Features**
 Reads asset IDs from asset_ids.csv
 Sends metadata updates in batches of 50
