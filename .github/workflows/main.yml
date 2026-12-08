@@ -22,7 +22,7 @@ steps:
 uses: Qualys/github_action_qwas@main
 
 id: was
-  with:
+with:
     # Qualys Username
     QUALYS_USERNAME: 
     # Qualys Password
