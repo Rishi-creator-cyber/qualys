@@ -1,8 +1,7 @@
 
 name: Qualys WAS Scan
 
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 
 jobs:
   Qualys_was_scan:
@@ -10,70 +9,47 @@ jobs:
     name: Qualys WAS Scan
 
     steps:
-      # Step 1: Checkout
+      # Step 1: Checkout GitHub repository
       - name: Checkout
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
 
-      # Step 2: Qualys WAS Scan
+      # Step 2: Execute Qualys WAS scan
       - name: Qualys WAS scan action step
         uses: Qualys/github_action_qwas@main
         id: was
         with:
-          # Qualys Username
-          QUALYS_USERNAME: 
+          # Mandatory parameters
+          API_SERVER: ${{ vars.API_SERVER }}
+          QUALYS_USERNAME: ${{ vars.QUALYS_USERNAME }}
+          QUALYS_PASSWORD: ${{ secrets.QUALYS_PASSWORD }}
+          WEBAPP_ID: ${{ vars.WEBAPP_ID }}
+          SCAN_NAME: ${{ vars.SCAN_NAME }}
+          SCAN_TYPE: ${{ vars.SCAN_TYPE }}
 
-          # Qualys Password
-          QUALYS_PASSWORD: 
+          # Authentication configuration
+          AUTH_RECORD: ${{ vars.AUTH_RECORD }}
+          AUTH_RECORD_ID: ${{ vars.AUTH_RECORD_ID }}
 
-          # API Server URL
-          API_SERVER: 
+          # Scan option profile
+          OPTION_PROFILE: ${{ vars.OPTION_PROFILE }}
+          OPTION_PROFILE_ID: ${{ vars.OPTION_PROFILE_ID }}
 
-          # Scan Name
-          SCAN_NAME: 
+          # Scan cancellation settings
+          CANCEL_OPTION: ${{ vars.CANCEL_OPTION }}
+          CANCEL_HOURS: ${{ vars.CANCEL_HOURS }}
 
-          # Scan Type
-          SCAN_TYPE: 
+          # Severity-based build evaluation
+          SEVERITY_CHECK: ${{ vars.SEVERITY_CHECK }}
+          SEVERITY_LEVEL: ${{ vars.SEVERITY_LEVEL }}
+          EXCLUDE: ${{ vars.EXCLUDE }}
 
-          # Webapp ID
-          WEBAPP_ID: 
+          # Scan execution settings
+          FAIL_ON_SCAN_ERROR: ${{ vars.FAIL_ON_SCAN_ERROR }}
+          WAIT_FOR_RESULT: ${{ vars.WAIT_FOR_RESULT }}
+          INTERVAL: ${{ vars.INTERVAL }}
+          TIMEOUT: ${{ vars.TIMEOUT }}
 
-          # Authentication Record
-          AUTH_RECORD: # optional
-
-          # Authentication Record ID
-          AUTH_RECORD_ID: # optional
-
-          # Option Profile
-          OPTION_PROFILE: # optional
-
-          # Option Profile ID
-          OPTION_PROFILE_ID: # optional
-
-          # Cancel Option
-          CANCEL_OPTION: # optional
-
-          # Cancel Hours
-          CANCEL_HOURS: # optional
-
-          # Severity Check
-          SEVERITY_CHECK: # optional
-
-          # Severity Level
-          SEVERITY_LEVEL: # optional
-
-          # Exclude
-          EXCLUDE: # optional
-
-          # Fail on Scan Error
-          FAIL_ON_SCAN_ERROR: # optional
-
-          # Wait for Result
-          WAIT_FOR_RESULT: # optional
-
-          # Interval
-          INTERVAL: # optional
-
-          # Timeout
-          TIMEOUT: # optional
+          # Scan report format
+          FILE_TYPE: ${{ vars.FILE_TYPE }}
