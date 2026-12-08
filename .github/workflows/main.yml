@@ -1,53 +1,79 @@
+
 name: Qualys WAS Scan
-on: workflow_dispatch
+
+on:
+  workflow_dispatch:
+
 jobs:
-Qualys_was_scan:
-runs-on: ubuntu-latest
-name: Qualys WAS Scan
-steps:
-- name: Checkout
-  uses: actions/checkout@v3
-  with:
-    fetch-depth: 0
-- name: Qualys WAS scan action step
-uses: Qualys/github_action_qwas@main
-id: was
-with:
-    # Qualys Username
-    QUALYS_USERNAME: 
-    # Qualys Password
-    QUALYS_PASSWORD: 
-    # API Server URL
-    API_SERVER: 
-    # Scan Name
-    SCAN_NAME: 
-    # Scan Type
-    SCAN_TYPE: 
-    # Webapp ID
-    WEBAPP_ID: 
-    # Authentication Record
-    AUTH_RECORD: # optional
-    # Authentication Record ID
-    AUTH_RECORD_ID: # optional
-    # Option Profile
-    OPTION_PROFILE: # optional
-    # Option Profile ID
-    OPTION_PROFILE_ID: # optional
-    # Cancel Option
-    CANCEL_OPTION: # optional
-    # Cancel Hours
-    CANCEL_HOURS: # optional
-    # Severity Check
-    SEVERITY_CHECK: # optional
-    # Severity Level
-    SEVERITY_LEVEL: # optional
-    # Exclude
-    EXCLUDE: # optional
-    # Fail on Scan Error
-    FAIL_ON_SCAN_ERROR: # optional
-    # Wait for Result
-    WAIT_FOR_RESULT: # optional
-    # Interval
-    INTERVAL: # optional
-    # Timeout
-    TIMEOUT: # optional
+  Qualys_was_scan:
+    runs-on: ubuntu-latest
+    name: Qualys WAS Scan
+
+    steps:
+      # Step 1: Checkout
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      # Step 2: Qualys WAS Scan
+      - name: Qualys WAS scan action step
+        uses: Qualys/github_action_qwas@main
+        id: was
+        with:
+          # Qualys Username
+          QUALYS_USERNAME: 
+
+          # Qualys Password
+          QUALYS_PASSWORD: 
+
+          # API Server URL
+          API_SERVER: 
+
+          # Scan Name
+          SCAN_NAME: 
+
+          # Scan Type
+          SCAN_TYPE: 
+
+          # Webapp ID
+          WEBAPP_ID: 
+
+          # Authentication Record
+          AUTH_RECORD: # optional
+
+          # Authentication Record ID
+          AUTH_RECORD_ID: # optional
+
+          # Option Profile
+          OPTION_PROFILE: # optional
+
+          # Option Profile ID
+          OPTION_PROFILE_ID: # optional
+
+          # Cancel Option
+          CANCEL_OPTION: # optional
+
+          # Cancel Hours
+          CANCEL_HOURS: # optional
+
+          # Severity Check
+          SEVERITY_CHECK: # optional
+
+          # Severity Level
+          SEVERITY_LEVEL: # optional
+
+          # Exclude
+          EXCLUDE: # optional
+
+          # Fail on Scan Error
+          FAIL_ON_SCAN_ERROR: # optional
+
+          # Wait for Result
+          WAIT_FOR_RESULT: # optional
+
+          # Interval
+          INTERVAL: # optional
+
+          # Timeout
+          TIMEOUT: # optional
